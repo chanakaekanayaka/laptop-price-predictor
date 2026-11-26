@@ -16,14 +16,20 @@ A machine learning web app that predicts the price of a laptop (in Rs.) based on
 laptop-price-predictor/
 ├── app.py                     # Streamlit UI
 ├── src/
-│   └── predict.py             # Loads the trained pipeline and runs predictions
+│   ├── predict.py             # Loads the trained pipeline and runs predictions
+│   └── train.py               # Retrains the model and saves models/pipeline.pkl
 ├── models/
 │   └── pipeline.pkl           # Trained scikit-learn pipeline
 ├── data/
 │   └── laptop_data_cleaned.csv  # Cleaned dataset used for training
 ├── notebooks/
 │   └── 01_eda.ipynb           # EDA, feature engineering, and model training
-└── requirements.txt
+├── tests/
+│   └── test_app.py            # Prediction and app smoke tests
+├── docs/
+│   └── screenshot.png
+├── requirements.txt
+└── requirements-dev.txt       # Test dependencies (pytest)
 ```
 
 ## Getting Started
@@ -68,6 +74,21 @@ The model was trained and evaluated in [`notebooks/01_eda.ipynb`](notebooks/01_e
 - Feature engineering (PPI calculation, CPU/GPU brand extraction, etc.)
 - Comparison of Linear Regression, Decision Tree, and Random Forest models
 - Final pipeline export to `models/pipeline.pkl`
+
+The final model is a **Random Forest** (test R² ≈ 0.876 on log price, MAE ≈ Rs. 10,450).
+
+To rebuild the model without Jupyter (for example after upgrading scikit-learn):
+
+```bash
+python src/train.py
+```
+
+## Running Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
 
 ## Tech Stack
 

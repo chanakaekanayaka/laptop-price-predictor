@@ -39,9 +39,9 @@ with col1:
 with col2:
     os_name = st.selectbox("Operating System", ['Mac', 'Others', 'Windows'], index=2)
 
-    hdd = st.selectbox("HDD (GB)", [0, 128, 256, 500, 1000, 2000])
+    hdd = st.selectbox("HDD (GB)", [0, 32, 128, 500, 1000, 2000])
 
-    ssd = st.selectbox("SSD (GB)", [0, 8, 16, 32, 128, 180, 240, 256, 512, 768, 1024], index=7)
+    ssd = st.selectbox("SSD (GB)", [0, 8, 16, 32, 64, 128, 180, 240, 256, 512, 768, 1000, 1024], index=8)
 
     touchscreen = st.radio("Touchscreen", ["No", "Yes"], horizontal=True)
     ips = st.radio("IPS Display", ["No", "Yes"], horizontal=True)
@@ -56,7 +56,7 @@ with col2:
 
 st.divider()
 
-if st.button("Predict Price", type="primary", use_container_width=True):
+if st.button("Predict Price", type="primary", width="stretch"):
     x_res, y_res = map(int, resolution.split('x'))
     ppi = ((x_res**2 + y_res**2) ** 0.5) / screen_size
 
